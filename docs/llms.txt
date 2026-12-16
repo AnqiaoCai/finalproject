@@ -1,20 +1,18 @@
 # finalproject
 
-Instructions and template for projects for 2026 HSPH BST260
+This project explores two public health questions using NHANES and CDC
+waterborne data.
 
-Your project will be a working GitHub pages site that presents your
-interpretation of features of public health datasets.
+The first analysis examines whether BMI is associated with diabetes
+status among adults aged 40 and older. It uses logistic regression to
+compare the association before and after adjusting for age, gender, and
+income.
 
-Please see
-[instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
-to set up the infrastructure for your project and to learn about
-available datasets
-
-Please see [project suggestion
-text](https://vjcitn.github.io/bst260project-template/articles/stubs.html)
-for some suggestions of how you might proceed with project work on
-selected datasets. More content will be added to this page in the near
-future.
+The second analysis examines whether water exposure type is associated
+with the number of illnesses per reported waterborne disease outbreak.
+It uses descriptive statistics and negative binomial regression to
+compare exposure categories. A sensitivity analysis examines how the
+largest outbreak influences the results.
 
 # Package index
 
