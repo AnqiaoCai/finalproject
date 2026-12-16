@@ -1,5 +1,5 @@
 ---
-title: "Association between water exposure type and the number of illness"
+title: "Association between BMI and Diabetes Status Among Adults Aged 40 and Older"
 author: "Erica Cai"
 format:
   html:
@@ -74,7 +74,7 @@ analysis_needed %>%
   )
 ```
 
-Second, I check the pattern of income missingness. Records with missing income have similar mean age, mean BMI, and percentage of diabetes to those with observed income. However, the percentage of male is lower. Therefore, I cannot assume that income is missing completely at random. 
+Second, I check the pattern of income missingness. Records with missing income have similar mean age, mean BMI, and percentage of diabetes to those with observed income. However, the percentage of male is lower. Therefore, I cannot assume that income is missing completely at random.
 
 ```{r}
 analysis_needed %>%
@@ -113,6 +113,7 @@ full_data %>%
 ```
 
 The boxplot shows that the group with diabetes has a higher median BMI and a larger IQR than the group without diabetes. However, the BMI distributions overlap substantially, and both groups have BMI outliers.
+
 ```{r}
 library(ggplot2)
 ggplot(full_data, aes(x = Diabetes, y = BMI)) +
@@ -124,16 +125,11 @@ ggplot(full_data, aes(x = Diabetes, y = BMI)) +
   theme_minimal()
 ```
 
-
 ## Analysis and Findings
 
-I use logistic regression to examine the association between BMI and diagnosed diabetes. The first model includes BMI only.
-The second model adjusts for age, gender, and median income.
+I use logistic regression to examine the association between BMI and diagnosed diabetes. The first model includes BMI only. The second model adjusts for age, gender, and median income.
 
-In the unadjusted model, each 1-unit increase in BMI is associated with 9.1% higher odds of diabetes. After adjustment, each
-1-unit increase in BMI is associated with approximately 10% higher odds of diabetes. This shows that higher BMI is
-associated with higher odds of diabetes, even after adjusting the confouding variables. Adjusting for these confounding
-variables makes little difference to the estimated association.
+In the unadjusted model, each 1-unit increase in BMI is associated with 9.1% higher odds of diabetes. After adjustment, each 1-unit increase in BMI is associated with approximately 10% higher odds of diabetes. This shows that higher BMI is associated with higher odds of diabetes, even after adjusting the confouding variables. Adjusting for these confounding variables makes little difference to the estimated association.
 
 ```{r}
 model1 <- glm(Diabetes ~ BMI, data = full_data, family = binomial)
@@ -142,20 +138,16 @@ round(exp(cbind(OR = coef(model1), confint(model1))), 3)
 round(exp(cbind(OR = coef(model2), confint(model2))), 3)
 ```
 
-
 ## Conclusion
 
-Among adults aged 40 and older in this dataset, higher BMI is associated with higher odds of diabetes. In the unadjusted model, each 1-unit increase in BMI is associated with 9.1% higher odds of diabetes. After adjusting for confouding variables, including age, gender, and income, each 1-unit increase in BMI is associated with
-approximately 10% higher odds of diagnosed diabetes. Adjustment makes little difference to the estimated association. 
+Among adults aged 40 and older in this dataset, higher BMI is associated with higher odds of diabetes. In the unadjusted model, each 1-unit increase in BMI is associated with 9.1% higher odds of diabetes. After adjusting for confouding variables, including age, gender, and income, each 1-unit increase in BMI is associated with approximately 10% higher odds of diagnosed diabetes. Adjustment makes little difference to the estimated association.
 
 ## Limitations
 
-1. Excluding records with missing values may introduce selection bias if participants with missing data differ from those included in the analysis
+1.  Excluding records with missing values may introduce selection bias if participants with missing data differ from those included in the analysis
 
-2. This is a cross-sectional analysis, so it cannot establish whether higher BMI causes diabetes.
+2.  This is a cross-sectional analysis, so it cannot establish whether higher BMI causes diabetes.
 
-3. Some participants appear more than once in the dataset, but the models treat all records as independent. Repeated records from the same participant do not provide independent information. Treating them as independent may underestimate standard errors and produce confidence intervals that are too narrow.
-
-
+3.  Some participants appear more than once in the dataset, but the models treat all records as independent. Repeated records from the same participant do not provide independent information. Treating them as independent may underestimate standard errors and produce confidence intervals that are too narrow.
 
 ## References
