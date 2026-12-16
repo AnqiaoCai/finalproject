@@ -20,22 +20,22 @@ future.
 
 ## All functions
 
-- [`cdcfiremort`](https://github.com/vjcitn/bst260project-template/reference/cdcfiremort.md)
+- [`cdcfiremort`](https://anqiaocai.github.io/finalproject/reference/cdcfiremort.md)
   : data from CDC on rates of mortality by firearm by state by year
-- [`cdcmurd`](https://github.com/vjcitn/bst260project-template/reference/cdcmurd.md)
+- [`cdcmurd`](https://anqiaocai.github.io/finalproject/reference/cdcmurd.md)
   : data from CDC on homicide rates by state by year
-- [`gunleg`](https://github.com/vjcitn/bst260project-template/reference/gunleg.md)
+- [`gunleg`](https://anqiaocai.github.io/finalproject/reference/gunleg.md)
   : data from RAND corporation on historical record of state
   legislatures actions on firearms control
-- [`waterborne`](https://github.com/vjcitn/bst260project-template/reference/waterborne.md)
+- [`waterborne`](https://anqiaocai.github.io/finalproject/reference/waterborne.md)
   : data from CDC on waterborne and foodborne illness events
 
 # Articles
 
 ### All vignettes
 
-- [Instructions for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/instructions.md):
-- [proposal](https://github.com/vjcitn/bst260project-template/articles/proposal.md):
-- [Stubs for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/stubs.md):
+- [Association between water exposure type and the number of
+  illness](https://anqiaocai.github.io/finalproject/articles/Association%20between%20BMI%20and%20Diabetes%20Status%20Among%20Adults%20Aged%2040%20and%20Older.md):
+- [Association between water exposure type and the number of
+  illness](https://anqiaocai.github.io/finalproject/articles/Association%20between%20water%20exposure%20type%20and%20the%20number%20of%20illness.md):
+- [proposal](https://anqiaocai.github.io/finalproject/articles/proposal.md):

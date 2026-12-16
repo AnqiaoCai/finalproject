@@ -2,10 +2,12 @@ pandoc: '3.10'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  instructions: instructions.html
+  Association between BMI and Diabetes Status Among Adults Aged 40 and Older: Association
+    between BMI and Diabetes Status Among Adults Aged 40 and Older.html
+  Association between water exposure type and the number of illness: Association between
+    water exposure type and the number of illness.html
   proposal: proposal.html
-  stubs: stubs.html
-last_built: 2026-11-19T21:56Z
+last_built: 2026-12-16T18:57Z
 urls:
-  reference: https://github.com/vjcitn/bst260project-template/reference
-  article: https://github.com/vjcitn/bst260project-template/articles
+  reference: https://anqiaocai.github.io/finalproject/reference
+  article: https://anqiaocai.github.io/finalproject/articles

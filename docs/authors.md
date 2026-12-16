@@ -8,15 +8,15 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/AnqiaoCai/finalproject/blob/HEAD/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/anqiaocai/finalproject/blob/HEAD/DESCRIPTION)
 
 Cai E (2026). *finalproject: project code and narrative*. R package
-version 0.0.2, <https://github.com/AnqiaoCai/finalproject>.
+version 0.0.2, <https://anqiaocai.github.io/finalproject/>.
 
     @Manual{,
       title = {finalproject: project code and narrative},
       author = {Erica Cai},
       year = {2026},
       note = {R package version 0.0.2},
-      url = {https://github.com/AnqiaoCai/finalproject},
+      url = {https://anqiaocai.github.io/finalproject/},
     }
