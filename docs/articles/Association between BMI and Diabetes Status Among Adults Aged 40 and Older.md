@@ -203,12 +203,12 @@ analysis_needed %>%
     1 FALSE           4156     57.6     29.1         49.3             15.1
     2 TRUE             385     58.5     28.7         43.4             15.9
 
-After analyzing the missing values, I decided to use only records with
+After analyzing the missing values, I decided to use records with
 complete information for all variables instead of multiple imputation.
 This approach uses observed values without estimating missing values.
 However, excluding incomplete records may introduce selection bias
 because participants with missing data may have different values from
-those completed records. After dropping missing values, the final
+those with completed records. After dropping missing values, the final
 dataset has 4111 records.
 
 Code
@@ -224,8 +224,10 @@ nrow(full_data)
 
 ## Descriptive Statistics
 
-From this table, we can see that patients with diabetes has higher mean
-BMI, mean age and percentage of male but lower median income.
+### Table: Characteristics of Adults Aged 40 and Older by Diabetes Status
+
+From this table, we can see that participants with diabetes has higher
+mean BMI, mean age, percentage of male and lower median income.
 
 Code
 
@@ -248,37 +250,71 @@ full_data %>%
     1 No        3493     28.5     56.6         48.2         60000
     2 Yes        618     32.5     62.4         54.9         40000
 
+### Figure: BMI Distribution By Diabetes Status Among Adults Aged 40 and Older
+
 The boxplot shows that the group with diabetes has a higher median BMI
 and a larger IQR than the group without diabetes. However, the BMI
 distributions overlap substantially, and both groups have BMI outliers.
+The substantial overlap suggests that BMI cannot clearly distinguish
+between participants with and without diabetes.
 
 Code
 
 ``` r
 
 library(ggplot2)
-ggplot(full_data, aes(x = Diabetes, y = BMI)) +
-  geom_boxplot() +
+ggplot(full_data, aes(x = Diabetes, y = BMI, fill = Diabetes)) +
+  geom_boxplot(width = 0.5, outlier.alpha = 0.5) +
+  scale_fill_manual(values = c("No" = "red", "Yes" = "pink"))+
   labs(
     x = "Diabetes Status",
-    y = "BMI",
+    y = "BMI(kg/m^2)",
     title = "BMI by Diabetes Status") +
   theme_minimal()
 ```
 
 ![](Association-between-BMI-and-Diabetes-Status-Among-Adults-Aged-40-and-Older_files/figure-html/unnamed-chunk-8-1.png)
 
+### Figure: Diabetes Prevalence by BMI Group Among Adults Aged 40 and Older
+
+In this plot, diabetes prevalence increases when BMI is increasing, from
+approximately 6% to approximately 42%. This suggests the positive
+association between Diabetes status and BMI.
+
+Code
+
+``` r
+
+bmi_g <- full_data %>%
+  mutate(BMI_group = cut(BMI, breaks = c(-Inf, 20, 25, 30, 35, 40, Inf), 
+                         labels = c("<=20", "20~25", "25~30", "30~5", "35~40", ">40"))) %>%
+  group_by(BMI_group) %>%
+  summarise(n = n(),percentage_diabetes = mean(Diabetes == "Yes") * 100 )
+
+ggplot(bmi_g, aes(x = BMI_group, y = percentage_diabetes, group = 1)) +
+  geom_line(color = "purple") +
+  geom_point(color = "yellow", size = 3) +
+  labs(
+    title = "Diabetes Prevalence by BMI Group",
+    x = "BMI Group(kg/m^2)",
+    y = "Diabetes Percentage(%)"
+  ) +
+  theme_minimal()
+```
+
+![](Association-between-BMI-and-Diabetes-Status-Among-Adults-Aged-40-and-Older_files/figure-html/unnamed-chunk-9-1.png)
+
 ## Analysis and Findings
 
 I use logistic regression to examine the association between BMI and
-diagnosed diabetes. The first model includes BMI only. The second model
-adjusts for age, gender, and median income.
+Diabetes. The first model includes BMI only. The second model adjusts
+for age, gender, and household income.
 
 In the unadjusted model, each 1-unit increase in BMI is associated with
 9.1% higher odds of diabetes. After adjustment, each 1-unit increase in
-BMI is associated with approximately 10% higher odds of diabetes. This
-shows that higher BMI is associated with higher odds of diabetes, even
-after adjusting the confouding variables. Adjusting for these
+BMI is associated with approximately 10% higher odds of diabetes. These
+show that higher BMI is associated with higher odds of diabetes, even
+after adjusting the potential confounding variables. Adjusting for these
 confounding variables makes little difference to the estimated
 association.
 
@@ -318,10 +354,10 @@ round(exp(cbind(OR = coef(model2), confint(model2))), 3)
 Among adults aged 40 and older in this dataset, higher BMI is associated
 with higher odds of diabetes. In the unadjusted model, each 1-unit
 increase in BMI is associated with 9.1% higher odds of diabetes. After
-adjusting for confouding variables, including age, gender, and income,
-each 1-unit increase in BMI is associated with approximately 10% higher
-odds of diagnosed diabetes. Adjustment makes little difference to the
-estimated association.
+adjusting for potential confouding variables, including age, gender, and
+income, each 1-unit increase in BMI is associated with approximately 10%
+higher odds of diagnosed diabetes. Adjustment makes little difference to
+the estimated association.
 
 ## Limitations
 
@@ -329,14 +365,16 @@ estimated association.
     if participants with missing data differ from those included in the
     analysis
 
-2.  This is a cross-sectional analysis, so it cannot establish whether
+2.  This is a cross-sectional analysis, so it cannot determine whether
     higher BMI causes diabetes.
 
-3.  Some participants appear more than once in the dataset, but the
-    models treat all records as independent. Repeated records from the
-    same participant do not provide independent information. Treating
-    them as independent may underestimate standard errors and produce
-    confidence intervals that are too narrow.
+3.  Some participants appear more than once in the dataset. Although
+    participants have the same values for the selected variables under
+    the same ID, repeated records do not represent independence.
+    Repeated records from the same participant do not provide
+    independent information. Treating them as independent may
+    underestimate standard errors and produce confidence intervals that
+    are too narrow.
 
 ## References
 
