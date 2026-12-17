@@ -141,7 +141,7 @@ In this plot, diabetes prevalence increases when BMI is increasing, from approxi
 ```{r}
 bmi_g <- full_data %>%
   mutate(BMI_group = cut(BMI, breaks = c(-Inf, 20, 25, 30, 35, 40, Inf), 
-                         labels = c("<=20", "20~25", "25~30", "30~5", "35~40", ">40"))) %>%
+                         labels = c("<=20", "20~25", "25~30", "30~35", "35~40", ">40"))) %>%
   group_by(BMI_group) %>%
   summarise(n = n(),percentage_diabetes = mean(Diabetes == "Yes") * 100 )
 
@@ -155,7 +155,6 @@ ggplot(bmi_g, aes(x = BMI_group, y = percentage_diabetes, group = 1)) +
   ) +
   theme_minimal()
 ```
-
 
 
 

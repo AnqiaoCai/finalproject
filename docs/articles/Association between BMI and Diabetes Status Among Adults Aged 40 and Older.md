@@ -287,7 +287,7 @@ Code
 
 bmi_g <- full_data %>%
   mutate(BMI_group = cut(BMI, breaks = c(-Inf, 20, 25, 30, 35, 40, Inf), 
-                         labels = c("<=20", "20~25", "25~30", "30~5", "35~40", ">40"))) %>%
+                         labels = c("<=20", "20~25", "25~30", "30~35", "35~40", ">40"))) %>%
   group_by(BMI_group) %>%
   summarise(n = n(),percentage_diabetes = mean(Diabetes == "Yes") * 100 )
 
