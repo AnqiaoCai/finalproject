@@ -9,9 +9,12 @@ Is BMI associated with diabetes status among adults aged 40 and older?
 ### 2. Motivation
 
 A study mentioned that BMI is a powerful and modifiable risk factor for
-diabetes([Narayan et al. 2007](#ref-Narayan2007)). This motivates me to
-explore the relationship between BMI and diabetes status among adults
-aged 40 and older using NHANES data.
+diabetes([Narayan et al. 2007](#ref-Narayan2007)). This suggests that
+BMI is a useful indicator for identifying people at higher risk of
+diabetes. This motivates me to explore the relationship between BMI and
+diabetes status among adults aged 40 and older using NHANES data. The
+result of this study may be helpful for diabetes screening and
+prevention.
 
 ### 3. Unit of Analysis and population
 
@@ -42,15 +45,18 @@ has diabetes or not
 **Variable Type:** Binary categorical variable
 
 **How to code it:** Yes = 1 (diagnosed diabetes), No = 0 (not diagnosed
-diabetes). Participants with missing Diabetes will be excluded.
+diabetes). I will examine the percentage and pattern of missing Diabetes
+values before deciding whether to exclude participants with missing
+Diabetes or use multiple imputation.
 
 ### 6. Confounders
 
 **Age:** Age can affect the risk of diabetes and BMI due to age-related
 change of metabolism
 
-**Income:** Higher income may provide better access to healthcare and
-healthier food , which may influence both BMI and diabetes risk.
+**Income:** Higher income may provide better access to healthcare
+resources and healthier food , which may influence both BMI and diabetes
+risk.
 
 **Gender:** Gender may be associated with both BMI and diabetes due to
 difference of hormone
