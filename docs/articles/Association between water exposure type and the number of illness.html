@@ -79,10 +79,10 @@
 <p>The objective of this analysis is to examine whether water exposure type is associated with the number of illnesses per reported waterborne disease outbreak in the United States.</p>
 </section><section class="level2"><h2 id="data-provenance">Data Provenance<a class="anchor" aria-label="anchor" href="#data-provenance"></a>
 </h2>
-<p>The data comes from Centers for Disease Control and Prevention (CDC). For this analysis, I use this CDC data on waterborne illness from final project R package. It is stored in the waterborne.rda in the final project package. It is stored as a list with 66713 records, covering 1971-2023.</p>
+<p>The data comes from Centers for Disease Control and Prevention (CDC). For this analysis, I use this CDC data on waterborne illness from the <code>finalproject</code> R package. It is stored in the <code>waterborne.rda</code> in the <code>finalproject</code> package. It is stored as a list with 66713 records, covering years 1971-2023.</p>
 </section><section class="level2"><h2 id="data-preparation">Data Preparation<a class="anchor" aria-label="anchor" href="#data-preparation"></a>
 </h2>
-<p>To start the data preparation process, I combine the list elements into a data frame containing 66713 records and 23 variables.</p>
+<p>To start the data preparation process, I combine the elements within the list into a data frame containing 66713 records and 23 variables.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"waterborne"</span>, package <span class="op">=</span> <span class="st">"finalproject"</span><span class="op">)</span></span>
@@ -149,8 +149,7 @@ Environmental contamination other than food/water
 <code class="sourceCode R"><span><span class="va">water_data</span> <span class="op">&lt;-</span> <span class="va">water_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
 <span>    water_exposure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">water_exposure</span><span class="op">)</span>,</span>
-<span>    illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>    illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colSums</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">water_data</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"water_exposure"</span>, <span class="st">"illnesses"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>water_exposure      illnesses
@@ -159,7 +158,9 @@ Environmental contamination other than food/water
 </div>
 </section><section class="level2"><h2 id="descriptive-statistics">Descriptive Statistics<a class="anchor" aria-label="anchor" href="#descriptive-statistics"></a>
 </h2>
-<p>Drinking water has the most reported outbreaks (1,256), followed by treated recreational water (1,085). Drinking water has the highest mean number of illnesses per outbreak (467.21), but its median is only 14. The largest reported outbreak in this group involves 403,000 illnesses. This suggests that a small number of very large outbreaks raise the mean.</p>
+<section class="level3"><h3 id="table-1--characteristics-of-waterborne-disease-outbreaks-by-water-exposure-type">Table 1. Characteristics of Waterborne Disease Outbreaks by Water Exposure Type<a class="anchor" aria-label="anchor" href="#table-1--characteristics-of-waterborne-disease-outbreaks-by-water-exposure-type"></a>
+</h3>
+<p>Drinking water has the most reported outbreaks (1,256), followed by treated recreational water (1,085). Drinking water has the highest mean number of illnesses per outbreak (467.21), but its median is only 14. The largest reported outbreak in this group has 403,000 illnesses. This suggests that a small number of very large outbreaks raise the mean.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">water_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -169,29 +170,32 @@ Environmental contamination other than food/water
 <span>    mean_illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">illnesses</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>    median_illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">illnesses</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>    max_illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">illnesses</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
+<span>  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 5
    water_exposure                n mean_illnesses median_illnesses max_illnesses
    &lt;fct&gt;                     &lt;int&gt;          &lt;dbl&gt;            &lt;dbl&gt;         &lt;dbl&gt;
  1 Drinking water             1256         467.                 14        403000
- 2 Drinking water;Other/Env…    11           2.45                2             4
- 3 Drinking water;Recreatio…    14           2.36                2             4
- 4 Drinking water;Undetermi…     5           6                   4            15
+ 2 Recreational water -- tr…  1085          44.5                 8          5697
+ 3 Recreational water -- un…   361          40.9                10          1341
+ 4 Undetermined water          192           7.97                3           182
  5 Other/Environmental water   180          17.0                 7           121
- 6 Other/Environmental wate…     1          15                  15            15
- 7 Recreational water -- tr…  1085          44.5                 8          5697
- 8 Recreational water -- tr…     1          19                  19            19
- 9 Recreational water -- un…   361          40.9                10          1341
-10 Undetermined water          192           7.97                3           182</code></pre>
+ 6 Drinking water;Recreatio…    14           2.36                2             4
+ 7 Drinking water;Other/Env…    11           2.45                2             4
+ 8 Drinking water;Undetermi…     5           6                   4            15
+ 9 Other/Environmental wate…     1          15                  15            15
+10 Recreational water -- tr…     1          19                  19            19</code></pre>
 </div>
 </div>
-<p>Among the 10 largest outbreaks, eight involve drinking water and two involve treated recreational water. The largest is a drinking water outbreak recorded in Wisconsin in 1993, with 403,000 illnesses, far more than the other outbreaks listed.</p>
+</section><section class="level3"><h3 id="table-2--ten-largest-waterborne-disease-outbreaks-by-number-of-illness">Table 2. Ten largest Waterborne Disease Outbreaks by Number of Illness<a class="anchor" aria-label="anchor" href="#table-2--ten-largest-waterborne-disease-outbreaks-by-number-of-illness"></a>
+</h3>
+<p>Among the 10 largest outbreaks, eight of them are drinking water and two of them are treated recreational water. The largest is a drinking water outbreak recorded in Wisconsin in 1993, with 403,000 illnesses, far more than the other outbreaks listed.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">water_data</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">state</span>, <span class="va">water_exposure</span>,<span class="va">illnesses</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">state</span>, <span class="va">water_exposure</span>,<span class="va">illnesses</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 4
@@ -209,14 +213,16 @@ Environmental contamination other than food/water
 10 1987  Multistate   Drinking water                     5000</code></pre>
 </div>
 </div>
-<p>I plot log10(illnesses + 1) because the number of illnesses per outbreak vary greatly, making the smaller values easier to see.</p>
+</section><section class="level3"><h3 id="figure-1--distribution-of-outbreak-size-by-water-exposure-type-on-a-log10illnesses-1-scale">Figure 1. Distribution of Outbreak Size by Water Exposure Type on a Log10(Illnesses + 1) Scale<a class="anchor" aria-label="anchor" href="#figure-1--distribution-of-outbreak-size-by-water-exposure-type-on-a-log10illnesses-1-scale"></a>
+</h3>
+<p>I plot log10(illnesses + 1) because the number of illnesses per outbreak vary greatly. This makes differences among smaller outbreaks easier to see.</p>
 <p>The boxplots show that the number of illnesses per outbreak varies across water exposure types. Drinking water has the highest median number of illnesses and includes the largest outbreak. Some water exposure categories contain only one outbreak, so they are a single line instead of a box.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">water_data</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">water_exposure</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">illnesses</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html" class="external-link">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html" class="external-link">geom_boxplot</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"lightblue"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="st">"Water exposure type"</span>,</span>
@@ -231,9 +237,11 @@ Environmental contamination other than food/water
 </div>
 </div>
 </div>
-</section><section class="level2"><h2 id="analysis-and-findings">Analysis and Findings<a class="anchor" aria-label="anchor" href="#analysis-and-findings"></a>
+</section></section><section class="level2"><h2 id="analysis-and-findings">Analysis and Findings<a class="anchor" aria-label="anchor" href="#analysis-and-findings"></a>
 </h2>
-<p>I use negative binomial regression to examine the association between water exposure type and the number of illnesses per outbreak. The reason why I use the model is that negative binomial allows the variance to exceed the mean, which is suitable for the data, given the large variation in illness counts shown in the descriptive statistics.</p>
+<section class="level3"><h3 id="negative-binomial-regression">Negative Binomial Regression<a class="anchor" aria-label="anchor" href="#negative-binomial-regression"></a>
+</h3>
+<p>I use negative binomial regression to examine the association between water exposure type and the number of illnesses per outbreak. The reason why I use the model is that negative binomial allows the variance to exceed the mean. This is suitable for the data used in this analysis, since it has the large variation in the outcome variable shown in the descriptive statistics.</p>
 <p>I use drinking water as the reference group and exponentiate the coefficients to obtain ratios of expected illness counts, with 95% confidence intervals.</p>
 <p>Compared with drinking water, the expected number of illnesses per outbreak is lower for treated recreational water (ratio = 0.095), untreated recreational water (0.088), other/environmental water (0.036), and undetermined water (0.017). Take one as an example. The expected number of illnesses per outbreak in the treated recreational water group is approximately 9.5% of that in the drinking water group.</p>
 <div class="cell">
@@ -371,6 +379,8 @@ water_exposureRecreational water -- untreated                                 0.
 water_exposureUndetermined water                                              0.023</code></pre>
 </div>
 </div>
+</section><section class="level3"><h3 id="sensitivity-analysis">Sensitivity Analysis<a class="anchor" aria-label="anchor" href="#sensitivity-analysis"></a>
+</h3>
 <p>I conduct a sensitivity analysis because the largest outbreak, with 403,000 illnesses, may strongly influence the results. I exclude this outbreak and repeat the negative binomial regression to examine how the estimates change.</p>
 <p>After excluding the largest outbreak, the estimated mean number of illnesses per drinking water outbreak decreases from 467.21 to 146.47. The mean ratio for treated recreational water increases from 0.095 to 0.304. These show that the largest outbreak strongly influences the estimated differences.</p>
 <div class="cell">
@@ -423,15 +433,16 @@ water_exposureRecreational water -- untreated                                 0.
 water_exposureUndetermined water                                              0.070</code></pre>
 </div>
 </div>
-</section><section class="level2"><h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
+</section></section><section class="level2"><h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
 </h2>
-<p>The number of illnesses per outbreak differs across water exposure types. Drinking water has a higher estimated mean number of illnesses per outbreak than the other exposures. Excluding the largest outbreak reduces these differences, but the direction does not be changed. This suggests that the largest outbreak strongly influences the magnitude of the estimated differences.</p>
+<p>The number of illnesses per outbreak differs across water exposure types. Water exposure type is associated with the number of illnesses per outbreak. Drinking water has a higher estimated mean number of illnesses per outbreak than the other exposures. Excluding the largest outbreak reduces these differences, but the direction does not be changed. This suggests that the largest outbreak strongly influences the magnitude of the estimated differences. These findings describe the number of illnesses per outbreak instead of the individual risk of illness.</p>
 </section><section class="level2"><h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
 </h2>
 <ol type="1">
-<li><p>Some exposure categories contain very few records. Their estimates depend entirely on that single event and may not represent other outbreaks involving the same exposure type</p></li>
-<li><p>The model does not adjust for other factors, such as year and location, which may affect the number of illnesses per outbreak. Contolling these confouding variables will be better.</p></li>
-<li><p>The data do not include the number of people exposed to each water type. Therefore, more illnesses per outbreak do not mean that a person exposed to that water type is more likely to be ill.</p></li>
+<li><p>Some exposure categories contain very few records. Their estimates depend entirely on that single event and may not represent other outbreaks with the same exposure type.</p></li>
+<li><p>The model does not adjust for other factors, such as year and location, which may affect the number of illnesses per outbreak. Controlling these potential confouding variables may help explain differences of number of illnesses across water exposure types.</p></li>
+<li><p>The data do not include the number of people exposed to each water exposure type. Therefore, more illnesses per outbreak do not mean that a person exposed to that water exposure type is more likely to be ill.</p></li>
+<li><p>The sensitivity analysis shows that largest outbreak strongly influences the estimated differences, which influence the analysis results.</p></li>
 </ol></section><section class="level2 unnumbered"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

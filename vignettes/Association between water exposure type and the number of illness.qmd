@@ -12,7 +12,7 @@ bibliography: refs.bib
 
 A review found an association between gastrointestinal symptoms and recreational water quality among swimmers[@Pruss1998]. This motivates me to explore water-related illnesses more broadly and examine whether water exposure type is associated with the number of illnesses per outbreak.
 
-This projects shows that the number of illnesses per outbreak differs across water exposure types. Drinking water has a higher estimated mean number of illnesses per outbreak than the other exposures. Excluding the largest outbreak reduces these differences, but the direction does not be changed. This suggests that the largest outbreak strongly influences the magnitude of the estimated differences.
+This projects shows that the number of illnesses per outbreak differs across water exposure types. Drinking water has a higher estimated mean number of illnesses per outbreak than the other exposures. Excluding the largest outbreak reduces these differences, but the direction does not be changed. This suggests that the largest outbreak strongly influences the magnitude of the estimated differences.  
 
 ## Objectives
 
@@ -22,11 +22,11 @@ The objective of this analysis is to examine whether water exposure type is asso
 
 ## Data Provenance
 
-The data comes from Centers for Disease Control and Prevention (CDC). For this analysis, I use this CDC data on waterborne illness from final project R package. It is stored in the waterborne.rda in the final project package. It is stored as a list with 66713 records, covering 1971-2023.
+The data comes from Centers for Disease Control and Prevention (CDC). For this analysis, I use this CDC data on waterborne illness from the `finalproject` R package. It is stored in the `waterborne.rda` in the `finalproject` package. It is stored as a list with 66713 records, covering years 1971-2023.
 
 ## Data Preparation
 
-To start the data preparation process, I combine the list elements into a data frame containing 66713 records and 23 variables.
+To start the data preparation process, I combine the elements within the list into a data frame containing 66713 records and 23 variables.
 
 ```{r}
 data("waterborne", package = "finalproject")
@@ -56,14 +56,15 @@ I convert water exposure type to a factor and the number of illnesses to a numer
 water_data <- water_data %>%
   mutate(
     water_exposure = factor(water_exposure),
-    illnesses = as.numeric(illnesses)
-  )
+    illnesses = as.numeric(illnesses))
 colSums(is.na(water_data[, c("water_exposure", "illnesses")]))
 ```
 
 ## Descriptive Statistics
 
-Drinking water has the most reported outbreaks (1,256), followed by treated recreational water (1,085). Drinking water has the highest mean number of illnesses per outbreak (467.21), but its median is only 14. The largest reported outbreak in this group involves 403,000 illnesses. This suggests that a small number of very large outbreaks raise the mean.
+### Table 1. Characteristics of Waterborne Disease Outbreaks by Water Exposure Type
+
+Drinking water has the most reported outbreaks (1,256), followed by treated recreational water (1,085). Drinking water has the highest mean number of illnesses per outbreak (467.21), but its median is only 14. The largest reported outbreak in this group has 403,000 illnesses. This suggests that a small number of very large outbreaks raise the mean.
 
 ```{r}
 water_data %>%
@@ -73,19 +74,24 @@ water_data %>%
     mean_illnesses = mean(illnesses, na.rm = TRUE),
     median_illnesses = median(illnesses, na.rm = TRUE),
     max_illnesses = max(illnesses, na.rm = TRUE)
-  )
+  ) %>%
+  arrange(desc(n))
 ```
 
-Among the 10 largest outbreaks, eight involve drinking water and two involve treated recreational water. The largest is a drinking water outbreak recorded in Wisconsin in 1993, with 403,000 illnesses, far more than the other outbreaks listed.
+### Table 2. Ten largest Waterborne Disease Outbreaks by Number of Illness
+
+Among the 10 largest outbreaks, eight of them are drinking water and two of them are treated recreational water. The largest is a drinking water outbreak recorded in Wisconsin in 1993, with 403,000 illnesses, far more than the other outbreaks listed.
 
 ```{r}
 water_data %>%
   arrange(desc(illnesses)) %>%
-  select(year, state, water_exposure,illnesses) %>%
+  dplyr::select(year, state, water_exposure,illnesses) %>%
   head(10)
 ```
 
-I plot log10(illnesses + 1) because the number of illnesses per outbreak vary greatly, making the smaller values easier to see.
+### Figure 1. Distribution of Outbreak Size by Water Exposure Type on a Log10(Illnesses + 1) Scale
+
+I plot log10(illnesses + 1) because the number of illnesses per outbreak vary greatly. This makes differences among smaller outbreaks easier to see.
 
 The boxplots show that the number of illnesses per outbreak varies across water exposure types. Drinking water has the highest median number of illnesses and includes the largest outbreak. Some water exposure categories contain only one outbreak, so they are a single line instead of a box.
 
@@ -93,7 +99,7 @@ The boxplots show that the number of illnesses per outbreak varies across water 
 library(ggplot2)
 
 ggplot(water_data, aes(x = water_exposure, y = log10(illnesses + 1))) +
-  geom_boxplot() +
+  geom_boxplot(fill = "lightblue") +
   coord_flip() +
   labs(
     x = "Water exposure type",
@@ -105,7 +111,9 @@ ggplot(water_data, aes(x = water_exposure, y = log10(illnesses + 1))) +
 
 ## Analysis and Findings
 
-I use negative binomial regression to examine the association between water exposure type and the number of illnesses per outbreak. The reason why I use the model is that negative binomial allows the variance to exceed the mean, which is suitable for the data, given the large variation in illness counts shown in the descriptive statistics.
+### Negative Binomial Regression
+
+I use negative binomial regression to examine the association between water exposure type and the number of illnesses per outbreak. The reason why I use the model is that negative binomial allows the variance to exceed the mean. This is suitable for the data used in this analysis, since it has the large variation in the outcome variable shown in the descriptive statistics.
 
 I use drinking water as the reference group and exponentiate the coefficients to obtain ratios of expected illness counts, with 95% confidence intervals.
 
@@ -118,6 +126,8 @@ model_water <- glm.nb( illnesses ~ water_exposure, data = water_data)
 summary(model_water)
 round(exp(cbind(Ratio = coef(model_water),confint(model_water))),3)
 ```
+
+### Sensitivity Analysis
 
 I conduct a sensitivity analysis because the largest outbreak, with 403,000 illnesses, may strongly influence the results. I exclude this outbreak and repeat the negative binomial regression to examine how the estimates change.
 
@@ -134,14 +144,17 @@ round(exp(cbind(Ratio = coef(model_sensitivity),confint(model_sensitivity))),3)
 
 ## Conclusion
 
-The number of illnesses per outbreak differs across water exposure types. Drinking water has a higher estimated mean number of illnesses per outbreak than the other exposures. Excluding the largest outbreak reduces these differences, but the direction does not be changed. This suggests that the largest outbreak strongly influences the magnitude of the estimated differences.
+The number of illnesses per outbreak differs across water exposure types. Water exposure type is associated with the number of illnesses per outbreak. Drinking water has a higher estimated mean number of illnesses per outbreak than the other exposures. Excluding the largest outbreak reduces these differences, but the direction does not be changed. This suggests that the largest outbreak strongly influences the magnitude of the estimated differences. These findings describe the number of illnesses per outbreak instead of the individual risk of illness.
 
 ## Limitations
 
-1.  Some exposure categories contain very few records. Their estimates depend entirely on that single event and may not represent other outbreaks involving the same exposure type
+1.  Some exposure categories contain very few records. Their estimates depend entirely on that single event and may not represent other outbreaks with the same exposure type.
 
-2.  The model does not adjust for other factors, such as year and location, which may affect the number of illnesses per outbreak. Contolling these confouding variables will be better.
+2.  The model does not adjust for other factors, such as year and location, which may affect the number of illnesses per outbreak. Controlling these potential confouding variables may help explain differences of number of illnesses across water exposure types.
 
-3.  The data do not include the number of people exposed to each water type. Therefore, more illnesses per outbreak do not mean that a person exposed to that water type is more likely to be ill.
+3.  The data do not include the number of people exposed to each water exposure type. Therefore, more illnesses per outbreak do not mean that a person exposed to that water exposure type is more likely to be ill.
+
+4. The sensitivity analysis shows that largest outbreak strongly influences the estimated differences, which influence the analysis results.
+
 
 ## References
