@@ -12,7 +12,7 @@ bibliography: refs.bib
 
 A study mentioned that BMI is a powerful and modifiable risk factor for diabetes[@Narayan2007]. This suggests that BMI is a useful indicator for identifying people at risk of diabetes. This motivates me to explore the relationship between BMI and diabetes status among adults aged 40 and older using NHANES data. The result of this study may be helpful for diabetes screening and prevention.
 
-In the analysis, I use logistic regression to examine the association between BMI and Diabetes Status. I also compare the results of adjusted and unadjusted models to find out whether accounting for potential confounders, including age, gender and income, changes the estimated association. The results show that higher BMI is associated with higher odds of diabetes, with little change after adjustment. Each 1-unit increase in BMI is associated with 10% higher odds of diabetes. The OR changes little after adjusting, from 1.091 to 1.1.
+In the analysis, I use logistic regression to examine the association between BMI and Diabetes Status. I also compare the results of adjusted and unadjusted models to find out whether accounting for potential confounders, including age, gender and income, changes the estimated association. The results show that higher BMI is associated with higher odds of diabetes, with little change after adjustment. Each 1-unit increase in BMI is associated with 8.7% higher odds of diabetes. The OR changes little after adjusting, from 1.077 to 1.087.
 
 ## Objectives
 
