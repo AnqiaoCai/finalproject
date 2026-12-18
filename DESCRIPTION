@@ -7,7 +7,8 @@ Authors@R:
            role = c("aut", "cre"),
            email = "anqiao_cai@hsph.harvard.edu",
            comment = c(ORCID = "0000-0002-1825-0097"))
-Description: This is BST260 final project. The first analysis is to examine the association between BMI and diabetes status. The second analysis is to examine the association between water exposure type and number of illness. 
+Description: This is BST260 final project. The first analysis is to examine the association between BMI and diabetes status. The second analysis is to examine the association between water exposure type and number of illness.
+>>>>>>> 298e7f0 (Update bmi)
 Depends: R (>= 4.5.0)
 Suggests: knitr, testthat, rmarkdown, pkgdown
 License: Artistic-2.0

@@ -15,8 +15,8 @@ and unadjusted models to find out whether accounting for potential
 confounders, including age, gender and income, changes the estimated
 association. The results show that higher BMI is associated with higher
 odds of diabetes, with little change after adjustment. Each 1-unit
-increase in BMI is associated with 10% higher odds of diabetes. The OR
-changes little after adjusting, from 1.091 to 1.1.
+increase in BMI is associated with 8.7% higher odds of diabetes. The OR
+changes little after adjusting, from 1.077 to 1.087.
 
 ## Objectives
 
