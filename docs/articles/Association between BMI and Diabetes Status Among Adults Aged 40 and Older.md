@@ -294,7 +294,7 @@ ggplot(full_data, aes(x = Diabetes, y = BMI, fill = Diabetes)) +
 ### Figure: Diabetes Prevalence by BMI Group Among Adults Aged 40 and Older
 
 In this plot, diabetes prevalence increases when BMI is increasing, from
-approximately 6% to approximately 42%. This suggests the positive
+approximately 3% to approximately 42%. This suggests the positive
 association between Diabetes status and BMI.
 
 Code

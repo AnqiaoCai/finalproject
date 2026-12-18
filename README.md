@@ -14,7 +14,7 @@ This analysis aims to examine the association between BMI and diabetes status am
 
 ### Data Exploration
 
-In this plot, diabetes prevalence increases when BMI is increasing, from approximately 6% to approximately 42%. This suggests the positive association between Diabetes status and BMI.
+In this plot, diabetes prevalence increases when BMI is increasing, from approximately 3% to approximately 42%. This suggests the positive association between Diabetes status and BMI.
 
 ![Diabetes prevalence by BMI group](man/figures/bmi_plot.png)
 
