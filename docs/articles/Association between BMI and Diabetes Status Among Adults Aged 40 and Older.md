@@ -4,11 +4,10 @@
 
 A study mentioned that BMI is a powerful and modifiable risk factor for
 diabetes([Narayan et al. 2007](#ref-Narayan2007)). This suggests that
-BMI is a useful indicator for identifying people at higher risk of
-diabetes. This motivates me to explore the relationship between BMI and
-diabetes status among adults aged 40 and older using NHANES data. The
-result of this study may be helpful for diabetes screening and
-prevention.
+BMI is a useful indicator for identifying people at risk of diabetes.
+This motivates me to explore the relationship between BMI and diabetes
+status among adults aged 40 and older using NHANES data. The result of
+this study may be helpful for diabetes screening and prevention.
 
 In the analysis, I use logistic regression to examine the association
 between BMI and Diabetes Status. I also compare the results of adjusted
@@ -25,7 +24,7 @@ changes little after adjusting, from 1.091 to 1.1.
 adults aged 40 and older?
 
 This analysis aims to examine the association between BMI and diabetes
-status among adults aged 40 and older using the `NHANES` dataset. I will
+status among adults aged 40 and older with the NHANES dataset. I will
 compare the association before and after adjusting for potential
 confounding variables, such as age, gender, and income, to assess
 whether accounting for these factors changes the estimated association.
@@ -40,18 +39,18 @@ difference of hormone.
 
 ## Data Provenance
 
-The data comes from the `NHANES` data in the R package `NHANES`. This is
+The data comes from NHANES data within the NHANES package. This is
 survey data collected by the US National Center for Health Statistics
-(NCHS). `NHANES` includes 10000 rows of data resampled from the
-`NHANESraw` to reduce oversampling effects and 77 variables for the
-2009-2010 and 2011-2012 sample years.
+(NCHS). NHANES includes 10000 rows of data resampled from the NHANESraw
+to reduce oversampling effects and 77 variables for the 2009-2010 and
+2011-2012 sample years.
 
 Relevant documentations:
 
 - [NHANES website](https://www.cdc.gov/nchs/nhanes/index.html)
 
 - [Package
-  `NHANES`](https://cran.r-project.org/web/packages/NHANES/refman/NHANES.html)
+  NHANES](https://cran.r-project.org/web/packages/NHANES/refman/NHANES.html)
 
 ## Data Preparation
 
@@ -118,10 +117,25 @@ table(checking$diff_versions)
        1
     2879 
 
+Since I will build logistic regression model in the later analysis and
+observations need to be independent, I need to do the analysis with the
+unique participants only. I drop the repeated records and only keep one
+for each participant.
+
+Code
+
+``` r
+
+analysis_needed <- analysis_needed %>% distinct(ID, .keep_all = TRUE)
+nrow(analysis_needed)
+```
+
+    [1] 2879
+
 ### Checking Missing Values
 
-Among the 4,541 records, BMI is missing in 49 records (1.08%), diabetes
-in 2 records (0.04%), and income in 385 records (8.48%). Age and gender
+Among the 2879 records, BMI is missing in 36 records (1.25%), diabetes
+in 1 records (0.03%), and income in 261 records (9.07%). Age and gender
 have no missing values.
 
 Code
@@ -132,9 +146,9 @@ colSums(is.na(analysis_needed))
 ```
 
              ID    SurveyYr         BMI    Diabetes         Age      Gender
-              0           0          49           2           0           0
+              0           0          36           1           0           0
     HHIncomeMid
-            385 
+            261 
 
 Code
 
@@ -144,9 +158,9 @@ round(colMeans(is.na(analysis_needed)) * 100, 2)
 ```
 
              ID    SurveyYr         BMI    Diabetes         Age      Gender
-           0.00        0.00        1.08        0.04        0.00        0.00
+           0.00        0.00        1.25        0.03        0.00        0.00
     HHIncomeMid
-           8.48 
+           9.07 
 
 First, I check the pattern of BMI missingness. Records with missing BMI
 have a higher mean age, higher percentage of males, higher percentage of
@@ -172,13 +186,13 @@ analysis_needed %>%
     # A tibble: 2 × 6
       BMI_missing     n mean_age percent_male percent_diabetes median_income
       <lgl>       <int>    <dbl>        <dbl>            <dbl>         <int>
-    1 FALSE        4492     57.6         48.7             15.1         60000
-    2 TRUE           49     63.7         57.1             22.4         40000
+    1 FALSE        2843     58.4         48.3             17.4         50000
+    2 TRUE           36     63.2         52.8             22.2         40000
 
 Second, I check the pattern of income missingness. Records with missing
 income have similar mean age, mean BMI, and percentage of diabetes to
 those with observed income. Only the percentage of male has difference,
-which is lower. Records with and without missing income have similar
+which is 3% lower. Records with and without missing income have similar
 characteristics, but this does not confirm that income is missing
 completely at random.
 
@@ -200,16 +214,18 @@ analysis_needed %>%
     # A tibble: 2 × 6
       income_missing     n mean_age mean_BMI percent_male percent_diabetes
       <lgl>          <int>    <dbl>    <dbl>        <dbl>            <dbl>
-    1 FALSE           4156     57.6     29.1         49.3             15.1
-    2 TRUE             385     58.5     28.7         43.4             15.9
+    1 FALSE           2618     58.4     29.2         48.6             17.4
+    2 TRUE             261     59.2     28.9         45.2             17.7
 
-After analyzing the missing values, I decided to use records with
-complete information for all variables instead of multiple imputation.
-This approach uses observed values without estimating missing values.
+After analyzing the missing values, I decided to drop records with
+missing values instead of multiple imputation. The reason is that the
+portion of missing value is relatively small and somes records have
+similar characteristics with and without missing values. The approach
+also uses observed values and no need to estimate missing values.
 However, excluding incomplete records may introduce selection bias
 because participants with missing data may have different values from
 those with completed records. After dropping missing values, the final
-dataset has 4111 records.
+dataset has 2585 records.
 
 Code
 
@@ -220,7 +236,7 @@ full_data <- analysis_needed %>%
 nrow(full_data)
 ```
 
-    [1] 4111
+    [1] 2585
 
 ## Descriptive Statistics
 
@@ -247,8 +263,8 @@ full_data %>%
     # A tibble: 2 × 6
       Diabetes     n mean_BMI mean_age percent_male median_income
       <fct>    <int>    <dbl>    <dbl>        <dbl>         <dbl>
-    1 No        3493     28.5     56.6         48.2         60000
-    2 Yes        618     32.5     62.4         54.9         40000
+    1 No        2136     28.6     57.3         47.8         50000
+    2 Yes        449     32.1     63.2         52.1         40000
 
 ### Figure: BMI Distribution By Diabetes Status Among Adults Aged 40 and Older
 
@@ -273,7 +289,7 @@ ggplot(full_data, aes(x = Diabetes, y = BMI, fill = Diabetes)) +
   theme_minimal()
 ```
 
-![](Association-between-BMI-and-Diabetes-Status-Among-Adults-Aged-40-and-Older_files/figure-html/unnamed-chunk-8-1.png)
+![](Association-between-BMI-and-Diabetes-Status-Among-Adults-Aged-40-and-Older_files/figure-html/unnamed-chunk-9-1.png)
 
 ### Figure: Diabetes Prevalence by BMI Group Among Adults Aged 40 and Older
 
@@ -302,7 +318,7 @@ ggplot(bmi_g, aes(x = BMI_group, y = percentage_diabetes, group = 1)) +
   theme_minimal()
 ```
 
-![](Association-between-BMI-and-Diabetes-Status-Among-Adults-Aged-40-and-Older_files/figure-html/unnamed-chunk-9-1.png)
+![](Association-between-BMI-and-Diabetes-Status-Among-Adults-Aged-40-and-Older_files/figure-html/unnamed-chunk-10-1.png)
 
 ## Analysis and Findings
 
@@ -311,8 +327,9 @@ Diabetes. The first model includes BMI only. The second model adjusts
 for age, gender, and household income.
 
 In the unadjusted model, each 1-unit increase in BMI is associated with
-9.1% higher odds of diabetes. After adjustment, each 1-unit increase in
-BMI is associated with approximately 10% higher odds of diabetes. These
+7.7% higher odds of diabetes(OR = 1.077, 95% CI:1.061-1.93). After
+adjustment, each 1-unit increase in BMI is associated with approximately
+8.7% higher odds of diabetes(OR = 1.087, 95% CI: 1.070-1.104). These
 show that higher BMI is associated with higher odds of diabetes, even
 after adjusting the potential confounding variables. Adjusting for these
 confounding variables makes little difference to the estimated
@@ -330,8 +347,8 @@ round(exp(cbind(OR = coef(model1), confint(model1))), 3)
     Waiting for profiling to be done...
 
                    OR 2.5 % 97.5 %
-    (Intercept) 0.013 0.008  0.019
-    BMI         1.091 1.077  1.105
+    (Intercept) 0.022 0.014  0.036
+    BMI         1.077 1.061  1.093
 
 Code
 
@@ -343,20 +360,20 @@ round(exp(cbind(OR = coef(model2), confint(model2))), 3)
     Waiting for profiling to be done...
 
                    OR 2.5 % 97.5 %
-    (Intercept) 0.001 0.000  0.002
-    BMI         1.100 1.085  1.115
-    Age         1.045 1.037  1.053
-    Gendermale  1.626 1.351  1.959
+    (Intercept) 0.002 0.001  0.004
+    BMI         1.087 1.070  1.104
+    Age         1.043 1.034  1.053
+    Gendermale  1.512 1.215  1.884
     HHIncomeMid 1.000 1.000  1.000
 
 ## Conclusion
 
 Among adults aged 40 and older in this dataset, higher BMI is associated
 with higher odds of diabetes. In the unadjusted model, each 1-unit
-increase in BMI is associated with 9.1% higher odds of diabetes. After
+increase in BMI is associated with 7.7% higher odds of diabetes. After
 adjusting for potential confouding variables, including age, gender, and
-income, each 1-unit increase in BMI is associated with approximately 10%
-higher odds of diagnosed diabetes. Adjustment makes little difference to
+income, each 1-unit increase in BMI is associated with approximately
+8.7% higher odds of diagnosed diabetes. Adjustment only slighty changed
 the estimated association.
 
 ## Limitations
@@ -368,13 +385,10 @@ the estimated association.
 2.  This is a cross-sectional analysis, so it cannot determine whether
     higher BMI causes diabetes.
 
-3.  Some participants appear more than once in the dataset. Although
-    participants have the same values for the selected variables under
-    the same ID, repeated records do not represent independence.
-    Repeated records from the same participant do not provide
-    independent information. Treating them as independent may
-    underestimate standard errors and produce confidence intervals that
-    are too narrow.
+3.  Although the model has adjusted for three potential confounders,
+    including income, gender and age, other variables, such as physical
+    activity and alcohol, may also affect the estimated association.
+    Thus, the confounding effect still exists.
 
 ## References
 

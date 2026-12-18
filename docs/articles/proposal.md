@@ -87,8 +87,9 @@ illnesses per outbreak.
 water, Other/environmental water and undetermined water
 
 **How to code it:** It is a categorical variable so I will use its
-original categorical values and treat it as a factor. Event with missing
-water exposure type will be excluded.
+original categorical values and treat it as a factor. I will examine the
+percentage and pattern of missing water exposure type before deciding
+whether to exclude
 
 ### 5. Outcome Variable
 
@@ -97,8 +98,9 @@ disease event
 
 **Variable Type:** Discrete numerical variable
 
-**How to code it:** I will use its original numerical values. Events
-with missing illnesses value will be excluded.
+**How to code it:** I will use its original numerical values. I will
+examine the percentage and pattern of missing illnesses before deciding
+whether to exclude
 
 ### 6. Confounders
 
