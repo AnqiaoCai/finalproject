@@ -109,7 +109,7 @@ Code
 
 ``` r
 
-analysis_needed <- age40 %>% select(ID, SurveyYr, BMI, Diabetes, Age, Gender, HHIncomeMid)
+analysis_needed <- age40 %>% dplyr::select(ID, SurveyYr, BMI, Diabetes, Age, Gender, HHIncomeMid)
 checking <- analysis_needed %>% distinct() %>% count(ID, name = "diff_versions")
 table(checking$diff_versions)
 ```
