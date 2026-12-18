@@ -7,7 +7,7 @@ Authors@R:
            role = c("aut", "cre"),
            email = "anqiao_cai@hsph.harvard.edu",
            comment = c(ORCID = "0000-0002-1825-0097"))
-Description: BST260 final project
+Description: This is BST260 final project. The first analysis is to examine the association between BMI and diabetes status. The second analysis is to examine the association between water exposure type and number of illness. 
 Depends: R (>= 4.5.0)
 Suggests: knitr, testthat, rmarkdown, pkgdown
 License: Artistic-2.0
@@ -17,5 +17,6 @@ URL: https://anqiaocai.github.io/finalproject/
 BugReports: https://github.com/anqiaocai/finalproject/issues
 Config/roxygen2/version: 8.1.1
 Roxygen: list(markdown=TRUE)
+Imports: dplyr, ggplot2
 
 
