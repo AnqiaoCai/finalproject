@@ -32,6 +32,10 @@ For this analysis, I use this CDC data on waterborne illness from the
 `finalproject` package. It is stored as a list with 66713 records,
 covering years 1971-2023.
 
+Relevant Resource: The data originally from NORS(National outbreak
+reporting system), which was published on
+[Data.CDC.gov](https://data.cdc.gov/)
+
 ## Data Preparation
 
 To start the data preparation process, I combine the elements within the
@@ -204,9 +208,9 @@ water_data %>%
 
 ### Figure 1. Distribution of Outbreak Size by Water Exposure Type on a Log10(Illnesses + 1) Scale
 
-I plot log10(illnesses + 1) because the number of illnesses per outbreak
-vary greatly. This makes differences among smaller outbreaks easier to
-see.
+I plot log10(illnesses + 1) to imrove the visualization because the
+number of illnesses per outbreak vary greatly, has extremely large value
+and skewed to the right. I also add 1 to adjust the 0 values.
 
 The boxplots show that the number of illnesses per outbreak varies
 across water exposure types. Drinking water has the highest median
@@ -495,6 +499,20 @@ illness.
 4.  The sensitivity analysis shows that largest outbreak strongly
     influences the estimated differences, which influence the analysis
     results.
+
+## AI Disclosure
+
+Model: GPT-6
+
+Prompt: When I draw the boxplot, I find that if I use values of v
+directly, the box appear as a flat line. I know it is caused by the
+extreme values. Now I need to do data transformation. I have tried log,
+the result is good. Is there any better option here?
+
+What I learned: I can also try log10(illnesses), log1p(illnesses),
+sqrt(illnesses) and illnesses^(1/3). I choose log10 here since it can
+condense ectreme value and suitable for right skewed-data. I also need
+to do illnesses+1 since I need to accomnmdate with the 0 value.
 
 ## References
 
